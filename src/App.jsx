@@ -1,121 +1,67 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState, useEffect, useRef } from 'react'
+import Sidebar from './components/Sidebar'
+import About from './components/About'
+import Projects from './components/Projects'
+import Education from './components/Education'
+
+const sections = ['about', 'projects', 'education']
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [current, setCurrent] = useState(0)
+  const [animating, setAnimating] = useState(false)
+  const touchStart = useRef(null)
+
+  useEffect(() => {
+    const handleWheel = (e) => {
+      if (animating) return
+      if (e.deltaY > 30 && current < sections.length - 1) {
+        goTo(current + 1)
+      } else if (e.deltaY < -30 && current > 0) {
+        goTo(current - 1)
+      }
+    }
+
+    const handleTouch = (e) => {
+      touchStart.current = e.touches[0].clientY
+    }
+
+    const handleTouchEnd = (e) => {
+      if (!touchStart.current) return
+      const diff = touchStart.current - e.changedTouches[0].clientY
+      if (diff > 50 && current < sections.length - 1) goTo(current + 1)
+      if (diff < -50 && current > 0) goTo(current - 1)
+    }
+
+    window.addEventListener('wheel', handleWheel)
+    window.addEventListener('touchstart', handleTouch)
+    window.addEventListener('touchend', handleTouchEnd)
+    return () => {
+      window.removeEventListener('wheel', handleWheel)
+      window.removeEventListener('touchstart', handleTouch)
+      window.removeEventListener('touchend', handleTouchEnd)
+    }
+  }, [current, animating])
+
+  const goTo = (index) => {
+    setAnimating(true)
+    setCurrent(index)
+    setTimeout(() => setAnimating(false), 700)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="layout">
+      <Sidebar current={sections[current]} goTo={goTo} sections={sections} />
+      <main className="content">
+        <div
+          className="sections-wrapper"
+          style={{ transform: `translateY(-${current * 100}vh)` }}
         >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <div className="slide"><About /></div>
+          <div className="slide"><Projects /></div>
+          <div className="slide"><Education /></div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </main>
+    </div>
   )
 }
 

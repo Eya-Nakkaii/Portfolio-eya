@@ -1,111 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Nunito+Sans:wght@300;400;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --navy: #0a192f;
+  --slate: #8892b0;
+  --slate-light: #a8b2d8;
+  --slate-lighter: #ccd6f6;
+  --cyan: #64ffda;
+  --cyan-tint: rgba(100, 255, 218, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+html, body { height: 100%; overflow: hidden; }
 
 body {
-  margin: 0;
+  background-color: var(--navy);
+  color: var(--slate);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
+a { text-decoration: none; color: inherit; cursor: pointer; }
+
+.layout {
+  display: flex;
+  height: 100vh;
+  max-width: 1280px;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  padding: 0 48px;
+  gap: 40px;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 400px;
+  height: 100vh;
+  padding: 96px 0;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  justify-content: space-between;
+  flex-shrink: 0;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.name {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--slate-lighter);
+  margin-bottom: 8px;
+  white-space: nowrap;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.title {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--slate-light);
+  margin-bottom: 20px;
+  line-height: 1.4;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
+.description {
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  color: var(--slate);
+  margin-bottom: 48px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding: 8px 0;
+  transition: color 0.25s;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--slate-lighter); }
+
+.line {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--slate);
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+
+.nav a:hover .line,
+.nav a.active .line {
+  width: 60px;
+  background: var(--cyan);
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-links a {
+  color: var(--slate);
+  transition: all 0.25s;
+  display: flex;
+}
+
+.social-links a:hover {
+  color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.content {
+  flex: 1;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sections-wrapper {
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.slide {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 48px 0;
+}
+
+section { width: 100%; }
+
+section p {
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
+.highlight {
+  color: var(--slate-lighter);
+  font-weight: 600;
+}
+
+.cyan { color: var(--cyan); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.skill-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-tag::before { content: '▹'; }
+
+.proj-card {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 24px;
+  padding: 20px;
+  border-radius: 6px;
+  transition: background 0.25s;
+  margin-bottom: 8px;
+}
+
+.proj-card:hover { background: var(--cyan-tint); }
+
+.proj-year {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding-top: 4px;
+}
+
+.proj-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--slate-lighter);
+  margin-bottom: 4px;
+}
+
+.arrow { font-size: 12px; color: var(--cyan); }
+
+.proj-content p {
+  font-size: 14px;
+  color: var(--slate);
+  margin-bottom: 12px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  background: var(--cyan-tint);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.edu-card {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 24px;
+  padding: 20px;
+  border-radius: 6px;
+  transition: background 0.25s;
+  margin-bottom: 8px;
+}
+
+.edu-card:hover { background: var(--cyan-tint); }
+
+.edu-date {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding-top: 4px;
+  line-height: 1.6;
+}
+
+.edu-content h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--slate-lighter);
+  margin-bottom: 4px;
+}
+
+.edu-content p {
+  font-size: 13px;
+  color: var(--slate);
 }
