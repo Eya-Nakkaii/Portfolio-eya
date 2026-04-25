@@ -7,6 +7,9 @@ function Sidebar({ current, goTo }) {
         <p className="description">
           Je construis des systèmes backend robustes et des expériences web soignées, avec une passion pour l'IA et les données.
         </p>
+        <a href="/cv.pdf" target="_blank" className="cv-btn">
+          Voir mon CV complet ↗
+        </a>
 
         <nav className="nav">
           <a onClick={() => goTo(0)} className={current === 'about' ? 'active' : ''}>
