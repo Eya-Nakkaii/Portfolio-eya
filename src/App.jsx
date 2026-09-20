@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
 import Sidebar from './components/Sidebar'
 import About from './components/About'
+import Skills from './components/Skills'
 import Projects from './components/Projects'
-import Education from './components/Education'
+import ExperienceEducation from './components/ExperienceEducation'
 
-const sections = ['about', 'projects', 'education']
+const sections = ['about', 'skills', 'projects', 'experience']
 
 function App() {
   const [current, setCurrent] = useState(0)
@@ -57,8 +58,9 @@ function App() {
           style={{ transform: `translateY(-${current * 100}vh)` }}
         >
           <div className="slide"><About /></div>
+          <div className="slide"><Skills /></div>
           <div className="slide"><Projects /></div>
-          <div className="slide"><Education /></div>
+          <div className="slide"><ExperienceEducation /></div>
         </div>
       </main>
     </div>
