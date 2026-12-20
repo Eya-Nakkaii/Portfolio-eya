@@ -1,69 +1,42 @@
-import { useState, useEffect, useRef } from 'react'
-import Sidebar from './components/Sidebar'
+import { useEffect } from 'react'
+import { ProjectDialogProvider } from './context/ProjectDialogContext'
+import Header from './components/Header'
+import Home from './components/Home'
 import About from './components/About'
+import Experience from './components/ExperienceEducation'
+import Work from './components/Work'
+import Lab from './components/Lab'
 import Skills from './components/Skills'
-import Projects from './components/Projects'
-import ExperienceEducation from './components/ExperienceEducation'
-
-const sections = ['about', 'skills', 'projects', 'experience']
+import Education from './components/Education'
+import Contact from './components/Contact'
+import ScrollReveal from './components/ScrollReveal'
 
 function App() {
-  const [current, setCurrent] = useState(0)
-  const [animating, setAnimating] = useState(false)
-  const touchStart = useRef(null)
-
   useEffect(() => {
-    const handleWheel = (e) => {
-      if (animating) return
-      if (e.deltaY > 30 && current < sections.length - 1) {
-        goTo(current + 1)
-      } else if (e.deltaY < -30 && current > 0) {
-        goTo(current - 1)
-      }
+    if (!window.location.hash) return
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (target) {
+      const id = requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+      return () => cancelAnimationFrame(id)
     }
-
-    const handleTouch = (e) => {
-      touchStart.current = e.touches[0].clientY
-    }
-
-    const handleTouchEnd = (e) => {
-      if (!touchStart.current) return
-      const diff = touchStart.current - e.changedTouches[0].clientY
-      if (diff > 50 && current < sections.length - 1) goTo(current + 1)
-      if (diff < -50 && current > 0) goTo(current - 1)
-    }
-
-    window.addEventListener('wheel', handleWheel)
-    window.addEventListener('touchstart', handleTouch)
-    window.addEventListener('touchend', handleTouchEnd)
-    return () => {
-      window.removeEventListener('wheel', handleWheel)
-      window.removeEventListener('touchstart', handleTouch)
-      window.removeEventListener('touchend', handleTouchEnd)
-    }
-  }, [current, animating])
-
-  const goTo = (index) => {
-    setAnimating(true)
-    setCurrent(index)
-    setTimeout(() => setAnimating(false), 700)
-  }
+    return undefined
+  }, [])
 
   return (
-    <div className="layout">
-      <Sidebar current={sections[current]} goTo={goTo} sections={sections} />
-      <main className="content">
-        <div
-          className="sections-wrapper"
-          style={{ transform: `translateY(-${current * 100}vh)` }}
-        >
-          <div className="slide"><About /></div>
-          <div className="slide"><Skills /></div>
-          <div className="slide"><Projects /></div>
-          <div className="slide"><ExperienceEducation /></div>
-        </div>
+    <ProjectDialogProvider>
+      <Header />
+      <main>
+        <Home />
+        <About />
+        <Experience />
+        <Lab />
+        <Work />
+        <Skills />
+        <Education />
+        <Contact />
       </main>
-    </div>
+      <ScrollReveal />
+    </ProjectDialogProvider>
   )
 }
 

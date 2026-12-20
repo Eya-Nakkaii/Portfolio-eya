@@ -1,44 +1,37 @@
 import { useLanguage } from '../i18n/useLanguage'
+import { useProjectDialog } from '../context/useProjectDialog'
 
-function ExperienceEducation() {
+function Experience() {
   const { t } = useLanguage()
-  const { experienceLabel, educationLabel, experience, education } = t.experienceEducation
+  const { openProject } = useProjectDialog()
+  const { experience } = t
 
   return (
     <section id="experience">
-      <h4 className="group-label">{experienceLabel}</h4>
-      {experience.map((item, i) => (
-        <div className="edu-card" key={`exp-${i}`}>
-          <div className="edu-date">
-            {item.date.split('\n').map((line, k) => (
-              <span key={k}>{line}{k === 0 && <br />}</span>
-            ))}
+      <h2>{experience.heading}<i>.</i></h2>
+      {experience.roles.map((role, k) => {
+        const project = t.byId[role.projectId]
+        return (
+          <div className="row role" key={role.projectId}>
+            <article data-reveal>
+              <div className="pen">{project.name}</div>
+              <h3>{role.title}</h3>
+              <p className="meta">{role.meta}</p>
+              <p>{role.text}</p>
+              <div className="axes">
+                {role.buttons.map((btn) => (
+                  <button key={btn.label} onClick={() => openProject(role.projectId, btn.slideIndex)}>
+                    {btn.label} {'\u2197'}
+                  </button>
+                ))}
+              </div>
+            </article>
+            <div className={`art ${k ? 'machine' : 'run'}`} data-reveal style={{ transitionDelay: '100ms' }} />
           </div>
-          <div className="edu-content">
-            <h3>{item.role}</h3>
-            <p className="edu-org">{item.org} — {item.location}</p>
-            <p>{item.description}</p>
-          </div>
-        </div>
-      ))}
-
-      <h4 className="group-label group-label-spaced">{educationLabel}</h4>
-      {education.map((item, i) => (
-        <div className="edu-card" key={`edu-${i}`}>
-          <div className="edu-date">
-            {item.date.split('\n').map((line, k) => (
-              <span key={k}>{line}{k === 0 && <br />}</span>
-            ))}
-          </div>
-          <div className="edu-content">
-            <h3>{item.title}</h3>
-            <p>{item.institution}</p>
-            {item.note && <p className="edu-org">{item.note}</p>}
-          </div>
-        </div>
-      ))}
+        )
+      })}
     </section>
   )
 }
 
-export default ExperienceEducation
+export default Experience
